@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>FestPlan</h1>
+<h2>Events</h2>
+<a href="/event/create" class="btn">+ Create Event</a>
+<br><br>
+{% for event in events %}
+<div class="card">
+    <h3><a href="/event/{{ event[0] }}">{{ event[1] }}</a></h3>
+    <p>{{ event[2] }} &mdash; {{ event[3] }}</p>
+    <p>Hosted by {{ event[4] }}</p>
+    <a href="/forecast/{{ event[0] }}">View Headcount Forecast</a>
+</div>
+{% endfor %}
+{% endblock %}

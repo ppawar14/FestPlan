@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ event[0] }}</h1>
+<p>{{ event[1] }} &mdash; {{ event[2] }}</p>
+<a href="/">Back to Events</a>
+
+<h2>RSVP Counts</h2>
+{% for status, count in rsvp_counts %}
+<p>{{ status }}: {{ count }}</p>
+{% endfor %}
+
+<h2>Guest List</h2>
+<table>
+    <tr><th>Name</th><th>RSVP</th></tr>
+    {% for name, status in guests %}
+    <tr><td>{{ name }}</td><td>{{ status }}</td></tr>
+    {% endfor %}
+</table>
+
+<h2>Contribution Slots</h2>
+<table>
+    <tr><th>Slot</th><th>Claimed By</th><th>Status</th></tr>
+    {% for slot, fulfilled, name in slots %}
+    <tr>
+        <td>{{ slot }}</td>
+        <td>{{ name if name else "unclaimed" }}</td>
+        <td>{{ "fulfilled" if fulfilled else "pending" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Per-Person Balances</h2>
+<table>
+    <tr><th>Name</th><th>Paid</th><th>Owes</th><th>Net</th></tr>
+    {% for name, owes, paid in balances %}
+    <tr>
+        <td>{{ name }}</td>
+        <td>${{ "%.2f"|format(paid) }}</td>
+        <td>${{ "%.2f"|format(owes) }}</td>
+        <td>{{ "is owed" if paid > owes else "owes" }} ${{ "%.2f"|format((paid - owes)|abs) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/forecast/{{ event_id }}">View Headcount Forecast</a>
+{% endblock %}

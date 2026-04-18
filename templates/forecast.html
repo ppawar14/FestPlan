@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Headcount Forecast</h1>
+<h2>{{ event[0] }}</h2>
+<a href="/">Back to Events</a>
+
+<div class="card">
+    <p>Total invited: {{ total_invited }}</p>
+    <p>Predicted to show up: {{ predicted }}</p>
+    <p>Average reliability score: {{ confidence }}%</p>
+</div>
+
+<h2>Per-Person Reliability</h2>
+<table>
+    <tr><th>Name</th><th>Total Invites</th><th>Times Accepted</th><th>Reliability</th></tr>
+    {% for name, total, accepted, pct in scores %}
+    <tr>
+        <td>{{ name }}</td>
+        <td>{{ total }}</td>
+        <td>{{ accepted }}</td>
+        <td>{{ pct }}%</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

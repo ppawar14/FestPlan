@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Users</h1>
+
+<h2>Add a User</h2>
+<form method="POST" action="/users/create">
+    <input type="text" name="display_name" placeholder="Full name" required>
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit">Add User</button>
+</form>
+
+<h2>All Users</h2>
+<table>
+    <tr><th>Name</th><th>Username</th><th>Email</th></tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user[1] }}</td>
+        <td>{{ user[2] }}</td>
+        <td>{{ user[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
